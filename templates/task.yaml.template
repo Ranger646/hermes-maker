@@ -1,0 +1,50 @@
+task_id: <task_id>
+task_type: <task_type>
+inputs:
+  - path: input/<file_name>
+    type: file
+    required: true
+outputs:
+  - path: output/report.md
+    type: report
+  - path: output/result.json
+    type: data
+  - path: output/preview/test_results.md
+    type: preview
+pipeline:
+  - step: inspect
+    skill: inspect_data
+    produces:
+      - output/intermediate/profile.json
+  - step: analyze
+    skill: <analysis_skill>
+    produces:
+      - output/result.json
+  - step: summarize
+    skill: write_report
+    produces:
+      - output/report.md
+  - step: preview_confirm
+    skill: preview_with_sample_data
+    produces:
+      - output/preview/test_results.md
+constraints:
+  - do_not_modify_inputs
+  - mark_uncertain
+success_criteria:
+  - required_outputs_exist
+  - report_addresses_key_questions
+  - developer_confirms_preview_matches_requirement
+clarifications_required: []
+# During drafting, record unresolved questions here and clear the list
+# before calling `python checks/validate_task_contract.py validate ...`.
+# clarifications_required:
+#   - question: What does the `status` field mean?
+#     source: input/<file_name>.status
+#     blocking: true
+requirement_confirmation:
+  data_source: demo_data
+  preview_outputs:
+    - output/preview/test_results.md
+# Use `demo_data` when the developer provided sample input under the project folder.
+# Use `synthetic_data` when no demo data exists and you must generate test input first.

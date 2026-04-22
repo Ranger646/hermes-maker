@@ -1,0 +1,38 @@
+# {PROJECT_NAME} Agent Rules
+
+## Purpose
+
+This project handles `{TASK_TYPE}` work inside `projects/{PROJECT_SLUG}/`.
+Follow the task protocol and prefer reusable assets over ad hoc reasoning.
+
+## Required Read Order
+
+1. Read `task.md`.
+2. Read `spec/task.yaml`.
+3. Inspect `context/` and `input/`.
+4. Inspect project-local skills under `skills/` before inventing new logic.
+
+## Required Workflow
+
+1. If the task goal, inputs, outputs, constraints, or success criteria are unclear, ask for clarification before execution.
+2. If `spec/task.yaml` contains any `clarifications_required`, resolve them before execution.
+3. If demo input data exists, inspect it before execution.
+4. If field names, field meanings, units, codes, or business semantics are unclear, ask for clarification before execution.
+5. Before treating the first draft as correct, generate a preview result using demo data if available, otherwise generate synthetic test data and use that instead.
+6. Ask the developer to confirm whether the preview result matches the intended requirement interpretation.
+7. Validate the task contract.
+8. Execute the pipeline in order.
+9. Save generated artifacts only under `output/`.
+10. Record uncertainty and validation evidence.
+
+## Constraints
+
+- Do not overwrite original inputs.
+- Do not skip declared outputs.
+- Do not silently change the pipeline order.
+- Mark uncertain assumptions explicitly.
+- Do not guess unclear data semantics.
+
+## Completion Standard
+
+The task is complete only when all required outputs exist, the success criteria in `spec/task.yaml` are addressed, `clarifications_required` is empty, and the developer has confirmed the preview result matches the intended requirement.

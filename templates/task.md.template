@@ -1,0 +1,55 @@
+# Task Brief
+
+## Background
+
+Explain why this task exists and what triggered it.
+
+## Goal
+
+State the concrete outcome this task must produce.
+
+## Inputs
+
+- path:
+- meaning:
+- owner:
+
+## Demo Data
+
+- path:
+- what this sample represents:
+- known unclear fields or codes:
+- units that must be confirmed:
+
+## Questions To Answer
+
+- `<question_1>`
+- `<question_2>`
+
+## Expected Outputs
+
+- `<output_path>`: `<what should be delivered>`
+
+## Constraints
+
+- `<constraint_1>`
+- `<constraint_2>`
+
+## Open Clarifications
+
+Mirror every unresolved item in `spec/task.yaml` under `clarifications_required`.
+
+- `<unclear_requirement_or_field_1>`
+- `<unclear_requirement_or_field_2>`
+
+## Requirement Confirmation Preview
+
+- data source used for preview: `demo_data` or `synthetic_data`
+- preview output path: `output/preview/test_results.md`
+- if no demo data exists, describe what synthetic test data must be generated
+- list what the developer should confirm from the preview result
+
+## Success Criteria
+
+- `<success_criterion_1>`
+- `<success_criterion_2>`

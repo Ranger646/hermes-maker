@@ -1,0 +1,6 @@
+.agent/
+.codex/
+.trae/
+.learnings/
+checks/__pycache__/
+checks/tests/__pycache__/

@@ -1,0 +1,7 @@
+version: 1
+decisions:
+  - skill_name: <skill_name>
+    level: <L1_or_L2_or_L3>
+    decision: <seed_or_defer_or_reject_or_create>
+    rationale: <why_this_decision_was_made>
+    implementation_mode: <prompt_or_script_or_hybrid>
